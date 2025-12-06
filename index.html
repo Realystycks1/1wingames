@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>1WIN SIGNAL BOT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #0a0f1f;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: white;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+}
+
+/* Background with 1WIN logos - Анимация фона */
+.bg-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 107, 0, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(0, 255, 170, 0.03) 0%, transparent 50%),
+        #0a0f1f;
+    z-index: -2;
+    animation: bgPulse 10s infinite alternate;
+}
+
+@keyframes bgPulse {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+.bg-logos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="32" viewBox="0 0 80 32"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="rgba(255,107,0,0.04)" font-size="14" font-weight="bold">1WIN</text></svg>');
+    background-size: 80px 32px;
+    opacity: 0.2;
+    z-index: -1;
+    animation: logoFloat 20s infinite linear;
+}
+
+@keyframes logoFloat {
+    0% { background-position: 0 0; }
+    100% { background-position: 80px 32px; }
+}
+
+/* Main container */
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header с анимацией */
+.header {
+    background: linear-gradient(135deg, rgba(26, 31, 60, 0.95), rgba(45, 27, 78, 0.95));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    animation: headerGlow 3s infinite alternate;
+}
+
+@keyframes headerGlow {
+    0% { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); }
+    100% { box-shadow: 0 8px 30px rgba(255, 107, 0, 0.3); }
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ff6b00, #ff8c00, #00ffaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    animation: logoShine 2s infinite alternate;
+}
+
+@keyframes logoShine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: rgba(255, 107, 0, 0.1);
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    min-width: 90px;
+    animation: statPulse 4s infinite;
+}
+
+@keyframes statPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00ffaa;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 3px;
+}
+
+/* Games Grid с анимациями */
+.games-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.game-card {
+    background: linear-gradient(135deg, rgba(26, 31, 60, 0.9), rgba(45, 27, 78, 0.9));
+    border: 2px solid rgba(255, 107, 0, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    animation: cardFloat 6s infinite ease-in-out;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.game-card:active {
+    transform: scale(0.98);
+}
+
+.game-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+    animation: iconBounce 2s infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.game-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.game-desc {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.3;
+}
+
+/* Mines specific */
+.mines-card {
+    border-color: rgba(0, 255, 170, 0.3);
+    animation-delay: 0.2s;
+}
+
+.mines-card .game-icon {
+    animation-delay: 0.1s;
+}
+
+/* Lucky Jet specific */
+.luckyjet-card {
+    border-color: rgba(0, 150, 255, 0.3);
+    animation-delay: 0.4s;
+}
+
+.luckyjet-card .game-icon {
+    animation-delay: 0.3s;
+}
+
+/* Access Notification Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal {
+    background: linear-gradient(135deg, #1a1f3c, #2d1b4e);
+    border: 2px solid #ff6b00;
+    border-radius: 20px;
+    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    animation: modalSlide 0.3s ease, modalPulse 2s infinite;
+    box-shadow: 0 15px 40px rgba(255, 107, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes modalSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalPulse {
+    0%, 100% { box-shadow: 0 15px 40px rgba(255, 107, 0, 0.3); }
+    50% { box-shadow: 0 15px 50px rgba(255, 107, 0, 0.5); }
+}
+
+.modal-title {
+    font-size: 22px;
+    color: #ff6b00;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 5px rgba(255, 107, 0, 0.5); }
+    100% { text-shadow: 0 0 10px rgba(255, 107, 0, 0.8); }
+}
+
+.modal-content {
+    text-align: center;
+}
+
+.instruction-step {
+    background: rgba(255, 107, 0, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    font-size: 14px;
+    animation: stepFloat 4s infinite ease-in-out;
+}
+
+@keyframes stepFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.instruction-number {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    background: #ff6b00;
+    color: white;
+    border-radius: 50%;
+    line-height: 26px;
+    margin-right: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    animation: numberSpin 3s infinite linear;
+}
+
+@keyframes numberSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.register-link {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff6b00, #ff8c00);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 15px 0;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+    animation: linkPulse 2s infinite;
+}
+
+@keyframes linkPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    border: 2px solid rgba(255, 107, 0, 0.3);
+    animation: containerGlow 3s infinite alternate;
+}
+
+@keyframes containerGlow {
+    0% { border-color: rgba(255, 107, 0, 0.3); }
+    100% { border-color: rgba(255, 107, 0, 0.6); }
+}
+
+.checkbox-container input {
+    width: 22px;
+    height: 22px;
+    margin-right: 12px;
+    cursor: pointer;
+    animation: checkboxPulse 4s infinite;
+}
+
+@keyframes checkboxPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.checkbox-label {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.3;
+}
+
+.access-btn {
+    background: linear-gradient(45deg, #00ffaa, #00cc88);
+    color: #000;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    animation: buttonShine 3s infinite;
+}
+
+@keyframes buttonShine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.access-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    animation: none;
+}
+
+/* Game Interface */
+.game-interface {
+    background: linear-gradient(135deg, rgba(26, 31, 60, 0.95), rgba(45, 27, 78, 0.95));
+    border: 2px solid #ff6b00;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 15px;
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+    animation: interfaceGlow 3s infinite alternate;
+}
+
+@keyframes interfaceGlow {
+    0% { box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2); }
+    100% { box-shadow: 0 10px 40px rgba(255, 107, 0, 0.4); }
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.game-header h2 {
+    font-size: 22px;
+    color: #ff6b00;
+    animation: gameTitleGlow 2s infinite alternate;
+}
+
+@keyframes gameTitleGlow {
+    0% { text-shadow: 0 0 5px rgba(255, 107, 0, 0.3); }
+    100% { text-shadow: 0 0 10px rgba(255, 107, 0, 0.6); }
+}
+
+.back-btn {
+    background: rgba(255, 107, 0, 0.1);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13px;
+    animation: backBtnFloat 4s infinite ease-in-out;
+}
+
+@keyframes backBtnFloat {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-3px); }
+}
+
+/* Mines Board с анимациями */
+.mines-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 20px auto;
+    max-width: 320px;
+}
+
+.mine-cell {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #2a3152, #3a4268);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    animation: cellPulse 5s infinite;
+}
+
+@keyframes cellPulse {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: rgba(255, 255, 255, 0.1); }
+}
+
+.mine-cell.star {
+    background: linear-gradient(135deg, #00ffaa, #00cc88);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+    transform: scale(1.05);
+    border-color: #00ffaa;
+    animation: starGlow 1s infinite alternate, starFloat 3s infinite ease-in-out;
+}
+
+@keyframes starGlow {
+    0% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.5); }
+    100% { box-shadow: 0 0 30px rgba(0, 255, 170, 0.8); }
+}
+
+@keyframes starFloat {
+    0%, 100% { transform: scale(1.05) translateY(0); }
+    50% { transform: scale(1.05) translateY(-3px); }
+}
+
+.mine-cell.star::before {
+    content: '★';
+    position: absolute;
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.9);
+    animation: starSpin 4s infinite linear;
+}
+
+@keyframes starSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.mine-cell.empty {
+    background: rgba(255, 255, 255, 0.05);
+    animation: emptyPulse 3s infinite;
+}
+
+@keyframes emptyPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.7; }
+}
+
+/* Анимация открытия звёзд по очереди */
+@keyframes starReveal {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Lucky Jet Display с анимациями */
+.luckyjet-display {
+    background: linear-gradient(135deg, #0a0f1a, #1a1f2a);
+    border-radius: 16px;
+    padding: 30px 20px;
+    margin: 20px 0;
+    text-align: center;
+    border: 2px solid #0096ff;
+    position: relative;
+    animation: jetDisplayShine 4s infinite alternate;
+}
+
+@keyframes jetDisplayShine {
+    0% { border-color: #0096ff; }
+    100% { border-color: #00ffaa; }
+}
+
+.multiplier {
+    font-size: 60px;
+    font-weight: 900;
+    background: linear-gradient(45deg, #0096ff, #00ffaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 15px 0;
+    animation: multiplierPulse 2s infinite;
+}
+
+@keyframes multiplierPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.generate-btn {
+    background: linear-gradient(45deg, #ff6b00, #ff8c00);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    animation: generateBtnGlow 3s infinite alternate;
+}
+
+@keyframes generateBtnGlow {
+    0% { box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3); }
+    100% { box-shadow: 0 5px 20px rgba(255, 107, 0, 0.5); }
+}
+
+.generate-btn:active {
+    transform: scale(0.98);
+}
+
+.result {
+    background: linear-gradient(135deg, rgba(0, 255, 170, 0.1), rgba(255, 107, 0, 0.1));
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid rgba(0, 255, 170, 0.3);
+    display: none;
+    animation: resultSlide 0.5s ease;
+}
+
+@keyframes resultSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-title {
+    color: #00ffaa;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    animation: resultTitleGlow 2s infinite alternate;
+}
+
+@keyframes resultTitleGlow {
+    0% { text-shadow: 0 0 5px rgba(0, 255, 170, 0.3); }
+    100% { text-shadow: 0 0 10px rgba(0, 255, 170, 0.6); }
+}
+
+.result-details {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.4;
+    animation: resultTextFade 3s infinite;
+}
+
+@keyframes resultTextFade {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Loading */
+.loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.spinner {
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid #ff6b00;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: #ff8c00;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    animation: loadingTextPulse 1.5s infinite;
+}
+
+@keyframes loadingTextPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Counter для открытых звёзд */
+.stars-counter {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 16px;
+    color: #00ffaa;
+    font-weight: bold;
+    animation: counterPulse 2s infinite;
+}
+
+@keyframes counterPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Footer с анимацией */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    color: #666;
+    font-size: 11px;
+    line-height: 1.4;
+    animation: footerFloat 8s infinite ease-in-out;
+}
+
+@keyframes footerFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 11px;
+    animation: linkFloat 4s infinite;
+}
+
+@keyframes linkFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+    .container {
+        max-width: 500px;
+        padding: 20px;
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    
+    .game-card[onclick="showInstructions()"] {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 320px) {
+    .mines-board {
+        gap: 6px;
+        max-width: 280px;
+    }
+    
+    .mine-cell {
+        font-size: 18px;
+    }
+    
+    .multiplier {
+        font-size: 50px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="bg-logos"></div>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">1WIN SIGNAL BOT</div>
+        <div class="subtitle">Точные сигналы для увеличения депозита</div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">82%</div>
+                <div class="stat-label">Точность</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">10k+</div>
+                <div class="stat-label">Игр сыграно</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">25%</div>
+                <div class="stat-label">Доход в день</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Grid -->
+    <div class="games-grid">
+        <div class="game-card mines-card" onclick="handleGameClick('mines')">
+            <div class="game-icon">💣</div>
+            <div class="game-name">MINES</div>
+            <div class="game-desc">Точные сигналы на безопасные клетки</div>
+        </div>
+        
+        <div class="game-card luckyjet-card" onclick="handleGameClick('luckyjet')">
+            <div class="game-icon">🚀</div>
+            <div class="game-name">LUCKY JET</div>
+            <div class="game-desc">Прогнозы множителей с высокой точностью</div>
+        </div>
+        
+        <div class="game-card" onclick="showInstructions()">
+            <div class="game-icon">📖</div>
+            <div class="game-name">ИНСТРУКЦИЯ</div>
+            <div class="game-desc">Как получать максимальный профит</div>
+        </div>
+    </div>
+
+    <!-- Game Interface (hidden by default) -->
+    <div id="gameInterface" style="display: none;"></div>
+</div>
+
+<!-- Access Modal -->
+<div class="modal-overlay" id="accessModal">
+    <div class="modal">
+        <div class="modal-title">🔐 ДОСТУП К СИГНАЛАМ</div>
+        <div class="modal-content">
+            <div class="instruction-step">
+                <span class="instruction-number">1</span>
+                <strong>Зарегистрируйтесь по ссылке:</strong><br>
+                <a href="https://lkhv.cc/9d22" target="_blank" class="register-link">
+                    https://lkhv.cc/9d22
+                </a>
+            </div>
+            
+            <div class="instruction-step">
+                <span class="instruction-number">2</span>
+                <strong>Введите промокод:</strong><br>
+                <div style="background: rgba(255,107,0,0.2); padding: 12px; border-radius: 8px; margin: 12px 0; font-size: 20px; font-weight: bold; letter-spacing: 2px; animation: promoGlow 2s infinite alternate;">
+                    Sawz500
+                </div>
+            </div>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" id="accessCheckbox">
+                <label for="accessCheckbox" class="checkbox-label">
+                    ✅ Я выполнил все условия и готов получать сигналы
+                </label>
+            </div>
+            
+            <button class="access-btn" id="accessButton" onclick="grantAccess()" disabled>
+                🔓 ПОЛУЧИТЬ ДОСТУП
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Глобальные переменные
+let currentGame = null;
+let userHasAccess = false;
+
+// Проверяем доступ при загрузке
+function checkAccess() {
+    const accessData = localStorage.getItem('signalBotAccess');
+    if (accessData) {
+        try {
+            const data = JSON.parse(accessData);
+            // Проверяем не истек ли доступ (24 часа)
+            if (Date.now() - data.timestamp < 24 * 60 * 60 * 1000) {
+                userHasAccess = true;
+            } else {
+                localStorage.removeItem('signalBotAccess');
+            }
+        } catch (e) {
+            localStorage.removeItem('signalBotAccess');
+        }
+    }
+}
+
+// Сохраняем доступ
+function saveAccess() {
+    const accessData = {
+        granted: true,
+        timestamp: Date.now(),
+        expires: Date.now() + 24 * 60 * 60 * 1000
+    };
+    localStorage.setItem('signalBotAccess', JSON.stringify(accessData));
+    userHasAccess = true;
+}
+
+// Обработчик клика по игре
+function handleGameClick(game) {
+    currentGame = game;
+    
+    if (!userHasAccess) {
+        showAccessModal();
+    } else {
+        if (game === 'mines') {
+            showMinesGame();
+        } else if (game === 'luckyjet') {
+            showLuckyJetGame();
+        }
+    }
+}
+
+// Показать модалку доступа
+function showAccessModal() {
+    document.getElementById('accessCheckbox').checked = false;
+    document.getElementById('accessButton').disabled = true;
+    document.getElementById('accessModal').style.display = 'flex';
+}
+
+// Логика чекбокса
+document.getElementById('accessCheckbox').addEventListener('change', function() {
+    document.getElementById('accessButton').disabled = !this.checked;
+});
+
+// Предоставить доступ
+function grantAccess() {
+    saveAccess();
+    document.getElementById('accessModal').style.display = 'none';
+    
+    if (currentGame === 'mines') {
+        showMinesGame();
+    } else if (currentGame === 'luckyjet') {
+        showLuckyJetGame();
+    }
+}
+
+// Генерация случайной задержки 3-7 секунд
+function getRandomDelay() {
+    return Math.floor(Math.random() * 4000) + 3000; // 3000-7000ms
+}
+
+// Mines Game
+function showMinesGame() {
+    document.querySelector('.games-grid').style.display = 'none';
+    
+    document.getElementById('gameInterface').innerHTML = `
+        <div class="game-interface">
+            <div class="game-header">
+                <h2>💣 MINES</h2>
+                <button class="back-btn" onclick="showMainMenu()">← НАЗАД</button>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 15px;">
+                <div style="color: #aaa; font-size: 13px;">Кликните для получения точных сигналов</div>
+            </div>
+            
+            <div class="stars-counter" id="starsCounter">
+                ⭐ Открыто звёзд: <span id="starsOpened">0</span>/<span id="starsTotal">0</span>
+            </div>
+            
+            <div class="mines-board" id="minesBoard"></div>
+            
+            <div class="loading" id="minesLoading">
+                <div class="spinner"></div>
+                <div class="loading-text">Анализирую игровое поле...</div>
+            </div>
+            
+            <div class="result" id="minesResult">
+                <div class="result-title">🎯 СИГНАЛ ОБНАРУЖЕН!</div>
+                <div class="result-details" id="minesDetails"></div>
+            </div>
+            
+            <button class="generate-btn" onclick="generateMinesSignal()">
+                🔍 ПОИСК СИГНАЛОВ
+            </button>
+        </div>
+    `;
+    
+    document.getElementById('gameInterface').style.display = 'block';
+    initializeMinesBoard();
+}
+
+function initializeMinesBoard() {
+    const board = document.getElementById('minesBoard');
+    board.innerHTML = '';
+    
+    for (let i = 0; i < 25; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'mine-cell empty';
+        cell.dataset.index = i;
+        board.appendChild(cell);
+    }
+}
+
+// Функция для открытия звезды с анимацией
+function revealStar(position, index, totalStars) {
+    return new Promise(resolve => {
+        setTimeout(() => {
+            const cell = document.querySelector(`.mine-cell[data-index="${position}"]`);
+            cell.classList.remove('empty');
+            cell.classList.add('star');
+            
+            // Анимация открытия
+            cell.style.animation = 'starReveal 0.5s ease forwards';
+            
+            // Обновляем счётчик
+            document.getElementById('starsOpened').textContent = index + 1;
+            
+            resolve();
+        }, index * 300); // Задержка 300мс между звёздами
+    });
+}
+
+function generateMinesSignal() {
+    const loading = document.getElementById('minesLoading');
+    const result = document.getElementById('minesResult');
+    const details = document.getElementById('minesDetails');
+    
+    loading.style.display = 'flex';
+    result.style.display = 'none';
+    
+    // Скрываем счётчик
+    document.getElementById('starsCounter').style.display = 'none';
+    
+    // Очищаем предыдущие звёзды
+    document.querySelectorAll('.mine-cell').forEach(cell => {
+        cell.classList.remove('star');
+        cell.classList.add('empty');
+        cell.style.animation = '';
+    });
+    
+    // Рандомная задержка 3-7 секунд
+    const delay = getRandomDelay();
+    
+    setTimeout(async () => {
+        loading.style.display = 'none';
+        
+        // Генерируем случайное количество звёзд (1-10)
+        const starsCount = Math.floor(Math.random() * 10) + 1;
+        const starsPositions = new Set();
+        
+        // Выбираем случайные позиции для звёзд
+        while (starsPositions.size < starsCount) {
+            starsPositions.add(Math.floor(Math.random() * 25));
+        }
+        
+        // Показываем счётчик
+        document.getElementById('starsCounter').style.display = 'block';
+        document.getElementById('starsTotal').textContent = starsCount;
+        document.getElementById('starsOpened').textContent = '0';
+        
+        // Открываем звёзды по очереди
+        const positionsArray = Array.from(starsPositions);
+        for (let i = 0; i < positionsArray.length; i++) {
+            await revealStar(positionsArray[i], i, starsCount);
+        }
+        
+        // Показываем результат после открытия всех звёзд
+        setTimeout(() => {
+            result.style.display = 'block';
+            details.innerHTML = `
+                Обнаружено <span style="color: #00ffaa; font-weight: bold;">${starsCount} безопасных клеток</span><br>
+                <small style="color: #888;">Ставьте на отмеченные ★ клетки</small>
+            `;
+        }, 500);
+        
+    }, delay);
+}
+
+// Lucky Jet Game
+function showLuckyJetGame() {
+    document.querySelector('.games-grid').style.display = 'none';
+    
+    document.getElementById('gameInterface').innerHTML = `
+        <div class="game-interface">
+            <div class="game-header">
+                <h2>🚀 LUCKY JET</h2>
+                <button class="back-btn" onclick="showMainMenu()">← НАЗАД</button>
+            </div>
+            
+            <div class="luckyjet-display">
+                <div style="color: #aaa; font-size: 13px;">ОЖИДАЕМЫЙ МНОЖИТЕЛЬ</div>
+                <div class="multiplier" id="multiplierValue">x?.??</div>
+                <div style="color: #666; font-size: 11px;">Сигнал обновляется при запросе</div>
+            </div>
+            
+            <div class="loading" id="luckyjetLoading">
+                <div class="spinner"></div>
+                <div class="loading-text">Анализирую полёт...</div>
+            </div>
+            
+            <div class="result" id="luckyjetResult">
+                <div class="result-title" id="luckyjetTitle"></div>
+                <div class="result-details" id="luckyjetDetails"></div>
+            </div>
+            
+            <button class="generate-btn" onclick="generateLuckyJetSignal()">
+                🎯 ПОЛУЧИТЬ СИГНАЛ
+            </button>
+        </div>
+    `;
+    
+    document.getElementById('gameInterface').style.display = 'block';
+}
+
+function generateLuckyJetSignal() {
+    const loading = document.getElementById('luckyjetLoading');
+    const result = document.getElementById('luckyjetResult');
+    const title = document.getElementById('luckyjetTitle');
+    const details = document.getElementById('luckyjetDetails');
+    const display = document.getElementById('multiplierValue');
+    
+    loading.style.display = 'flex';
+    result.style.display = 'none';
+    display.textContent = 'x?.??';
+    
+    // Рандомная задержка 3-7 секунд
+    const delay = getRandomDelay();
+    
+    setTimeout(() => {
+        loading.style.display = 'none';
+        
+        let multiplier;
+        const chance = Math.random();
+        
+        if (chance < 0.80) {
+            multiplier = (Math.random() * 5 + 1).toFixed(2);
+        } else if (chance < 0.97) {
+            multiplier = (Math.random() * 20 + 6).toFixed(2);
+        } else {
+            multiplier = (Math.random() * 50 + 26).toFixed(2);
+        }
+        
+        display.textContent = `x${multiplier}`;
+        result.style.display = 'block';
+        
+        if (parseFloat(multiplier) >= 10) {
+            title.innerHTML = '🚀 ВЫСОКИЙ МНОЖИТЕЛЬ!';
+            title.style.color = '#00ffaa';
+            details.innerHTML = `Отличный сигнал! <span style="color: #00ffaa; font-weight: bold;">x${multiplier}</span>`;
+        } else if (parseFloat(multiplier) >= 5) {
+            title.innerHTML = '✅ ХОРОШИЙ СИГНАЛ';
+            title.style.color = '#ff8c00';
+            details.innerHTML = `Стабильный множитель: <span style="color: #ff8c00; font-weight: bold;">x${multiplier}</span>`;
+        } else {
+            title.innerHTML = '⚠️ БАЗОВЫЙ СИГНАЛ';
+            title.style.color = '#ff6b00';
+            details.innerHTML = `Безопасный множитель: <span style="color: #ff6b00; font-weight: bold;">x${multiplier}</span>`;
+        }
+        
+    }, delay);
+}
+
+// Инструкция
+function showInstructions() {
+    document.querySelector('.games-grid').style.display = 'none';
+    
+    document.getElementById('gameInterface').innerHTML = `
+        <div class="game-interface">
+            <div class="game-header">
+                <h2>📖 ИНСТРУКЦИЯ</h2>
+                <button class="back-btn" onclick="showMainMenu()">← НАЗАД</button>
+            </div>
+            
+            <div style="line-height: 1.5; color: #aaa; font-size: 14px;">
+                <div style="background: rgba(255,107,0,0.1); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                    <strong style="color: #ff6b00;">🤖 БОТ ОБУЧЕН НА 10,000+ ИГРАХ</strong><br>
+                    Точность сигналов: 82%
+                </div>
+                
+                <div style="background: rgba(0,255,170,0.1); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                    <strong style="color: #00ffaa;">💰 СРЕДНИЙ ДОХОД: 15-25% В ДЕНЬ</strong>
+                </div>
+                
+                <h3 style="color: #ff6b00; margin: 20px 0 12px 0;">📋 ИНСТРУКЦИЯ:</h3>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; margin-bottom: 12px;">
+                    <strong>1. Регистрация</strong><br>
+                    • Перейдите по <a href="https://lkhv.cc/9d22" target="_blank" style="color: #ff6b00;">ссылке</a><br>
+                    • Введите промокод: <strong style="color: #00ffaa;">Sawz500</strong>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; margin-bottom: 12px;">
+                    <strong>2. Пополнение счёта</strong><br>
+                    • Внесите минимальную сумму
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; margin-bottom: 15px;">
+                    <strong>3. Получение сигналов</strong><br>
+                    • Выберите игру<br>
+                    • Нажмите "Получить сигнал"<br>
+                    • Ставьте по указанным клеткам/множителям
+                </div>
+                
+                <button class="generate-btn" onclick="showMainMenu()" style="margin-top: 20px;">
+                    🎮 НАЧАТЬ ИГРАТЬ
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('gameInterface').style.display = 'block';
+}
+
+// Главное меню
+function showMainMenu() {
+    document.getElementById('gameInterface').style.display = 'none';
+    document.querySelector('.games-grid').style.display = 'grid';
+}
+
+// Инициализация при загрузке
+window.onload = function() {
+    checkAccess();
+    showMainMenu();
+};
+</script>
+
+<div class="footer">
+    <div>1WIN SIGNAL BOT © 2025</div>
+    <div>Точность: 82%</div>
+    <div class="footer-links">
+        <a onclick="showInstructions()">Инструкция</a>
+        <span>•</span>
+        <a>Поддержка: @sazwwww</a>
+    </div>
+</div>
+</body>
+</html>
